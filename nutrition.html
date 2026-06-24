@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="doc.title.nutrition">PULSE · Ernährung</title>
+  <meta name="description" content="PULSE Ernährung: wissenschaftlicher Kalorien- und Makro-Rechner sowie frische Rezepte aus einer offenen Datenbank.">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pulse.theme");
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="PULSE">
+        <svg viewBox="0 0 40 40" class="logo-mark" aria-hidden="true">
+          <defs><linearGradient id="pulseGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff8a5b"/><stop offset=".55" stop-color="#ff5470"/><stop offset="1" stop-color="#c04da0"/>
+          </linearGradient></defs>
+          <rect width="40" height="40" rx="12" fill="url(#pulseGrad)"/>
+          <path d="M7 22 H14 L17 14 L22 28 L25 20 H33" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">PUL<b>SE</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="index.html" data-i18n="nav.dashboard">Übersicht</a>
+        <a href="nutrition.html" class="active" data-i18n="nav.nutrition">Ernährung</a>
+        <a href="about.html" data-i18n="nav.about">Fakten</a>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button data-lang="de" aria-pressed="true">DE</button>
+          <button data-lang="en" aria-pressed="false">EN</button>
+          <button data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" data-i18n-aria="theme.toggle" aria-label="Theme umschalten">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- ============ HERO: Kochszene (Meme-Stil) ============ -->
+    <section aria-label="Kochen mit Gemüse">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="nutri.eyebrow">Iss klug</span>
+          <h1 style="font-size:var(--fs-h1)" data-i18n="nutri.title">Ernährung, die mithält.</h1>
+          <p class="muted" style="max-width:52ch" data-i18n="nutri.subtitle">Berechne deinen Bedarf und finde frische Rezepte.</p>
+        </div>
+      </div>
+
+      <div class="cook-stage reveal">
+        <svg viewBox="0 0 460 320" role="img" aria-label="Pfanne mit Gemüse, das umgerührt wird">
+          <!-- Bewegungslinien (Comic) -->
+          <g stroke="#7a3d12" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55">
+            <path d="M70 150 q-10 6 -8 18"/><path d="M86 120 q-12 2 -14 14"/>
+            <path d="M392 150 q10 6 8 18"/><path d="M376 120 q12 2 14 14"/>
+          </g>
+
+          <!-- Dampf -->
+          <g stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85">
+            <path class="steam s1" d="M180 175 q-14 -16 0 -30 q14 -14 0 -28"/>
+            <path class="steam s2" d="M232 172 q14 -16 0 -30 q-14 -14 0 -28"/>
+            <path class="steam s3" d="M284 175 q-14 -16 0 -30 q14 -14 0 -28"/>
+          </g>
+
+          <!-- Pfanne -->
+          <g class="pan-group">
+            <path d="M95 208 Q95 282 230 282 Q365 282 365 208 Z" fill="#34383f"/>
+            <ellipse cx="230" cy="208" rx="136" ry="40" fill="#23272e"/>
+            <ellipse cx="230" cy="206" rx="120" ry="31" fill="#2d323b"/>
+            <!-- Griff -->
+            <rect x="360" y="199" width="96" height="16" rx="8" fill="#6b4a2f"/>
+            <circle cx="452" cy="207" r="9" fill="#6b4a2f"/>
+
+            <!-- Gemüse (wird hochgeworfen) -->
+            <g transform="translate(180 200)"><g class="veg v1">
+              <circle cx="0" cy="-2" r="11" fill="#3ea15a"/><circle cx="-8" cy="3" r="8" fill="#46b566"/><circle cx="8" cy="3" r="8" fill="#46b566"/>
+              <rect x="-3" y="6" width="6" height="9" rx="2" fill="#caa46a"/>
+            </g></g>
+            <g transform="translate(248 199)"><g class="veg v2">
+              <path d="M-6 -12 L7 -4 L-2 14 Z" fill="#ff8a3d"/><path d="M-6 -12 L-2 -10 L-1 13 L-2 14 Z" fill="#ff9f5e"/>
+            </g></g>
+            <g transform="translate(296 205)"><g class="veg v3">
+              <path d="M-12 -2 Q-2 -16 12 -6 Q4 8 -8 8 Q-14 4 -12 -2 Z" fill="#e23b4a"/>
+            </g></g>
+            <g transform="translate(214 208)"><g class="veg v4">
+              <circle cx="-6" cy="0" r="5" fill="#7ac74f"/><circle cx="5" cy="-3" r="5" fill="#8ed760"/><circle cx="3" cy="6" r="5" fill="#7ac74f"/>
+            </g></g>
+            <g transform="translate(160 206)"><g class="veg v5">
+              <rect x="-9" y="-7" width="18" height="14" rx="6" fill="#5fae3b"/><rect x="-9" y="-7" width="7" height="14" rx="4" fill="#74c64f"/>
+            </g></g>
+
+            <!-- Holzlöffel (rührt) -->
+            <g class="spoon">
+              <path d="M172 206 L250 168" stroke="#b88d4f" stroke-width="11" stroke-linecap="round"/>
+              <ellipse cx="170" cy="210" rx="22" ry="14" fill="#caa46a"/>
+              <ellipse cx="170" cy="208" rx="15" ry="9" fill="#b88d4f"/>
+            </g>
+          </g>
+
+          <!-- Funkeln -->
+          <g transform="translate(118 138)"><path class="spark k1" d="M0,-11 C1,-3 3,-1 11,0 C3,1 1,3 0,11 C-1,3 -3,1 -11,0 C-3,-1 -1,-3 0,-11 Z" fill="#fff2b8"/></g>
+          <g transform="translate(352 152)"><path class="spark k2" d="M0,-9 C1,-3 3,-1 9,0 C3,1 1,3 0,9 C-1,3 -3,1 -9,0 C-3,-1 -1,-3 0,-9 Z" fill="#fff2b8"/></g>
+        </svg>
+
+        <div class="meme-cap" id="memeCap" data-i18n="meme.cap1">Gemüse &gt; Ausreden</div>
+      </div>
+    </section>
+
+    <!-- ============ KALORIEN- & MAKRO-RECHNER ============ -->
+    <section aria-label="Kalorien- und Makro-Rechner">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="calc.eyebrow">Wissenschaftlich · Mifflin-St Jeor</span>
+          <h2 data-i18n="calc.title">Kalorien- &amp; Makro-Rechner</h2>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns: minmax(0,1fr) minmax(0,1fr)">
+        <!-- Eingabe -->
+        <div class="card reveal">
+          <p class="muted" style="font-size:.875rem" data-i18n="calc.subtitle">Schätzt deinen täglichen Energiebedarf.</p>
+
+          <div class="field">
+            <span data-i18n="calc.sex">Geschlecht</span>
+            <div class="segmented" id="sexSeg" role="group">
+              <button type="button" data-sex="female" aria-pressed="true" data-i18n="calc.female">Weiblich</button>
+              <button type="button" data-sex="male" aria-pressed="false" data-i18n="calc.male">Männlich</button>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="gap:.8rem">
+            <label class="field"><span data-i18n="calc.age">Alter</span><input type="number" id="cAge" min="14" max="100" value="25" inputmode="numeric"></label>
+            <label class="field"><span data-i18n="calc.height">Größe</span><input type="number" id="cHeight" min="120" max="230" value="170" inputmode="numeric"></label>
+            <label class="field"><span data-i18n="calc.weight">Gewicht</span><input type="number" id="cWeight" min="35" max="250" value="68" inputmode="numeric"></label>
+          </div>
+
+          <label class="field"><span data-i18n="calc.activity">Aktivitätslevel</span>
+            <select id="cActivity">
+              <option value="1.2" data-i18n="calc.act1">Wenig aktiv</option>
+              <option value="1.375" data-i18n="calc.act2">Leicht aktiv</option>
+              <option value="1.55" selected data-i18n="calc.act3">Mäßig aktiv</option>
+              <option value="1.725" data-i18n="calc.act4">Sehr aktiv</option>
+              <option value="1.9" data-i18n="calc.act5">Extrem aktiv</option>
+            </select>
+          </label>
+
+          <div class="field">
+            <span data-i18n="calc.goal">Ziel</span>
+            <div class="segmented" id="goalSeg" role="group">
+              <button type="button" data-goal="lose" aria-pressed="false" data-i18n="calc.goal_lose">Abnehmen</button>
+              <button type="button" data-goal="keep" aria-pressed="true" data-i18n="calc.goal_keep">Halten</button>
+              <button type="button" data-goal="gain" aria-pressed="false" data-i18n="calc.goal_gain">Aufbauen</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="calcBtn" type="button" style="width:100%">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h3"/></svg>
+            <span data-i18n="calc.calculate">Bedarf berechnen</span>
+          </button>
+        </div>
+
+        <!-- Ergebnis -->
+        <div class="card reveal" data-delay=".08" id="calcResultCard">
+          <div id="calcEmpty" class="flex items-center" style="height:100%;min-height:220px;text-align:center;justify-content:center">
+            <p class="muted" data-i18n="calc.fill_hint">Fülle die Felder aus und berechne deinen persönlichen Richtwert.</p>
+          </div>
+
+          <div id="calcResult" class="hidden">
+            <span class="eyebrow" data-i18n="calc.result">Dein Tagesbedarf</span>
+            <div class="flex between wrap" style="gap:1rem;margin:.6rem 0 1rem">
+              <div><div class="stat-label" data-i18n="calc.bmr">Grundumsatz</div><div class="num" style="font-size:1.5rem;font-weight:700"><span id="resBMR">–</span> <span class="unit" style="font-size:.8rem;color:var(--muted)" data-i18n="calc.kcal">kcal</span></div></div>
+              <div><div class="stat-label" data-i18n="calc.tdee">Gesamtumsatz</div><div class="num" style="font-size:1.5rem;font-weight:700"><span id="resTDEE">–</span> <span class="unit" style="font-size:.8rem;color:var(--muted)" data-i18n="calc.kcal">kcal</span></div></div>
+            </div>
+
+            <div style="background:var(--surface-2);border-radius:var(--r-md);padding:1rem;text-align:center;margin-bottom:1.2rem">
+              <div class="stat-label" data-i18n="calc.target">Ziel-Kalorien</div>
+              <div class="kpi-num" style="font-size:2.6rem"><span id="resTarget">–</span></div>
+              <div class="muted" style="font-size:.8rem" data-i18n="calc.kcal">kcal</div>
+            </div>
+
+            <div class="stat-label" data-i18n="calc.macros">Empfohlene Makronährstoffe</div>
+            <div class="macro-bar">
+              <span id="barP" style="width:0;background:#ff5470"></span>
+              <span id="barC" style="width:0;background:#ffae33"></span>
+              <span id="barF" style="width:0;background:#18c29c"></span>
+            </div>
+            <ul class="macro-legend">
+              <li><span class="d" style="background:#ff5470"></span><span data-i18n="calc.protein">Eiweiß</span> <b id="resP">–</b> g</li>
+              <li><span class="d" style="background:#ffae33"></span><span data-i18n="calc.carbs">Kohlenhydrate</span> <b id="resC">–</b> g</li>
+              <li><span class="d" style="background:#18c29c"></span><span data-i18n="calc.fat">Fett</span> <b id="resF">–</b> g</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="note mt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span data-i18n="calc.disclaimer">Richtwerte zur Orientierung – kein medizinischer Rat.</span>
+      </div>
+    </section>
+
+    <!-- ============ REZEPTE (API: TheMealDB) ============ -->
+    <section aria-label="Gesunde Rezepte">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="rec.eyebrow">Frische Ideen · TheMealDB</span>
+          <h2 data-i18n="rec.title">Gesunde Rezepte</h2>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.875rem;margin-bottom:1rem" data-i18n="rec.subtitle">Live aus einer offenen Datenbank.</p>
+
+      <div class="flex gap-sm wrap" id="recCats" style="margin-bottom:1.4rem">
+        <button class="btn btn-ghost btn-sm" data-cat="Vegetarian" aria-pressed="true" data-i18n="rec.cat_veg">Vegetarisch</button>
+        <button class="btn btn-ghost btn-sm" data-cat="Vegan" aria-pressed="false" data-i18n="rec.cat_vegan">Vegan</button>
+        <button class="btn btn-ghost btn-sm" data-cat="Chicken" aria-pressed="false" data-i18n="rec.cat_chicken">Hähnchen</button>
+        <button class="btn btn-ghost btn-sm" data-cat="Seafood" aria-pressed="false" data-i18n="rec.cat_seafood">Fisch</button>
+      </div>
+
+      <div id="recStatus" class="hidden"></div>
+      <div class="recipe-grid" id="recGrid"></div>
+    </section>
+
+    <!-- ============ WASSER-TRACKER ============ -->
+    <section aria-label="Wasser-Tracker">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="hyd.eyebrow">Flüssigkeit</span>
+          <h2 data-i18n="hyd.title">Wasser-Tracker</h2>
+        </div>
+      </div>
+      <div class="card pad-lg reveal">
+        <p class="muted" style="font-size:.875rem" data-i18n="hyd.subtitle">Richtwert: rund 2 Liter über den Tag.</p>
+        <div class="flex between items-center wrap gap">
+          <div>
+            <div class="num" style="font-size:2.4rem;font-weight:700"><span id="hydCount">0</span> <span style="font-size:1rem;color:var(--muted)">/ 8</span></div>
+            <div class="muted" style="font-size:.8rem"><span data-i18n="hyd.done">Gläser getrunken</span> · <span data-i18n="hyd.goal_label">à 250 ml</span></div>
+          </div>
+          <div class="flex gap-sm">
+            <button class="btn btn-ghost btn-sm" id="hydReset" type="button"><span data-i18n="hyd.reset">Zurücksetzen</span></button>
+            <button class="btn btn-primary btn-sm" id="hydAdd" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span data-i18n="hyd.add">Glas hinzufügen</span>
+            </button>
+          </div>
+        </div>
+        <div class="glasses" id="glasses" aria-hidden="true"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rezept-Modal -->
+  <div class="modal-backdrop" id="recModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="margin:0">–</h3>
+        <button class="icon-btn" id="modalClose" type="button" data-i18n-aria="rec.close" aria-label="Schließen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l9-9 9 9"/><path d="M5 11v9h14v-9"/></svg>
+      <span data-i18n="nav.dashboard">Übersicht</span>
+    </a>
+    <a href="nutrition.html" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-2 8-6 8-11a5 5 0 0 0-9-3 5 5 0 0 0-9 3c0 5 3 9 8 11z"/><path d="M12 8v9"/></svg>
+      <span data-i18n="nav.nutrition">Ernährung</span>
+    </a>
+    <a href="about.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span data-i18n="nav.about">Fakten</span>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="sig">PUL<b>SE</b></span>
+      <small><span data-i18n="footer.note">Fitnesstracker</span> · © <span data-year>2026</span> Anouki_10C · <span data-i18n="footer.built">Mit HTML, CSS &amp; JavaScript gebaut.</span></small>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/nutrition.js"></script>
+</body>
+</html>
